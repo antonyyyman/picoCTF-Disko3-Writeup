@@ -20,7 +20,7 @@ After downloading the file I'll generate a hash using PowerShell.
 
 > Get-FileHash "C:\Users\anton\OneDrive\Documents\CTF\Pico\Disko 3\disko-3.dd\disko-3.dd" -Algorithm md5
 
-![Get-FileHash Output](/writeup/images/Get-FileHash.png "Get-FileHash Output")
+![Get-FileHash Output](/images/Get-FileHash.png "Get-FileHash Output")
 
 > Note: In real-world DFIR, this hash would be compared against the acquisition hash to verify integrity. While MD5 is outdated, it is sufficient for demonstration purposes.
 
@@ -35,28 +35,28 @@ Once ingestion completed, I began reviewing available artifacts.
 Now it's time to conduct some analysis.
 
 With no obvious user files present, I checked Deleted Files early since CTFs often hide flags in non-active file system areas.
-![Deleted Files in Autopsy](/writeup/images/autopsy-deleted-files.png)
+![Deleted Files in Autopsy](/images/autopsy-deleted-files.png)
 
 So far nothing worth noting, we could extract these files and run analysis on them but let's look elsewhere for now.
 
 Next, I reviewed Archives, which stood out due to the number of items present.
-![Flag found in Deleted Files](/writeup/images/autopsy.png)
+![Flag found in Deleted Files](/images/autopsy.png)
 
 And here we have something worth noting **flag.gz**
 > Note: .gz is a compressed archive file created by GNU Zip, commonly found in Linux systems 
 
 I want to look into this further, let's right click it and extract it
-![Extracting a file from Autopsy](/writeup/images/autopsy-extract-file.png)
+![Extracting a file from Autopsy](/images/autopsy-extract-file.png)
 
 After choosing a location to extract it to I now have a .gz file in that directory, let's extract it again with Windows.
-![Extracting the file using windows](/writeup/images/windows-extract-again.png)
+![Extracting the file using windows](/images/windows-extract-again.png)
 
 After extracting it I'll head into the directory and there should be a single file, I'll use the same process in step 1 to select the file and click *"Copy as Path"*
 
 Now I'll go back to PowerShell and use the Get-Content command to retrieve the contents of the file.
 > PS C:\Users\anton> Get-Content -Path "C:\Users\anton\OneDrive\Documents\CTF\Pico\Disko 3\flag\flag"
 
-![Capturing the flag](/writeup/images/captured-the-flag.png)
+![Capturing the flag](/images/captured-the-flag.png)
 
 And there we have it! The flag!
 > picoCTF{n3v3r_z1p_2_h1d3_654235e0}
